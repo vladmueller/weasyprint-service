@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Rechnung</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Rechnung</h1>
+      <p>Rechnungsnummer: {{ invoice_number }}</p>
+      <p>Datum: {{ date }}</p>
+    </div>
+  </header>
+
+  <main>
+    <h2>Kunde</h2>
+    <p>{{ customer_name }}</p>
+    <p>{{ customer_address }}</p>
+
+    <h2>Positionen</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bezeichnung</th>
+          <th>Menge</th>
+          <th>Preis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.price }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>Gesamt: {{ total }}</h3>
+  </main>
+</body>
+</html>

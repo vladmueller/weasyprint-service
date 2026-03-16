@@ -39,3 +39,10 @@ weasyprint:
   image: ghcr.io/vladmueller/weasyprint-service:latest
   restart: always
 ```
+
+### Update WeasyPrint Service
+
+```bash
+sudo docker compose pull weasyprint
+sudo docker compose up -d weasyprint
+```
