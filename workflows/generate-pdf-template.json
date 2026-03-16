@@ -1,0 +1,134 @@
+{
+  "name": "Generate PDF - Template - 1.1",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [16, -80],
+      "id": "6c66905f-8c10-4209-9104-77a2a052508f",
+      "name": "When clicking 'Execute workflow'"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "template",
+              "value": "invoice.html",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "invoice_number",
+              "value": "R-2026-001",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "date",
+              "value": "2026-03-16",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customer_name",
+              "value": "Max Mustermann",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "customer_address",
+              "value": "Musterstraße 1, 12345 Musterstadt",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "total",
+              "value": "119,00 EUR",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "items",
+              "value": "=[{\"name\": \"Beratung\", \"quantity\": \"1\", \"price\": \"100,00 EUR\"}]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [236, -80],
+      "id": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "name": "Set Invoice Data"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://weasyprint:8080/render-template",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"template\": \"{{ $json.template }}\",\n  \"data\": {\n    \"invoice_number\": \"{{ $json.invoice_number }}\",\n    \"date\": \"{{ $json.date }}\",\n    \"customer_name\": \"{{ $json.customer_name }}\",\n    \"customer_address\": \"{{ $json.customer_address }}\",\n    \"total\": \"{{ $json.total }}\",\n    \"items\": {{ JSON.stringify($json.items) }}\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [456, -80],
+      "id": "16844082-ece7-4ee2-96cc-64d3fd2678ae",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Set Invoice Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Invoice Data": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "986bb34d-1a20-415c-81c8-e42cff635866",
+  "meta": {
+    "instanceId": "cd3f236a40edcd1250a973bbff170b2c4f6e14d21acf6cd7bbd71856f7a2682f"
+  },
+  "id": "gExDSPAYMybmNfag",
+  "tags": []
+}
