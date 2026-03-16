@@ -24,3 +24,10 @@ curl.exe -X POST http://localhost:8080/render `
   -d $body `
   --output test.pdf
 ```
+
+## Image nach Container Registry pushen
+
+```bash
+docker login ghcr.io -u vladmueller
+make docker-push
+```
