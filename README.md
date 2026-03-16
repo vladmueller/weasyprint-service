@@ -31,3 +31,11 @@ curl.exe -X POST http://localhost:8080/render `
 docker login ghcr.io -u vladmueller
 make docker-push
 ```
+
+## WeasyPrint Service in Docker Compose verwenden
+
+```yaml
+weasyprint:
+  image: ghcr.io/vladmueller/weasyprint-service:latest
+  restart: always
+```
