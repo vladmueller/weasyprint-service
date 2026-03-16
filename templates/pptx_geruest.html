@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML-Gerüst - COMI Profil</title>
+  <style>
+    :root {
+      --page-width: 297mm;
+      --page-height: 210mm;
+      --brand-lime: #d8ea00;
+      --accent-lime: #cbe000;
+      --sidebar-bg: #242c31;
+      --sidebar-black: #0b0c0d;
+      --page-bg: #ececec;
+      --card-bg: #e3e3e3;
+      --text: #111;
+      --muted: #4d4d4d;
+      --white: #fff;
+      --profile-green: #9ac400;
+      --profile-yellow: #e3cf00;
+      --line: rgba(0,0,0,.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #cfcfcf;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      padding: 12mm;
+      display: flex;
+      flex-direction: column;
+      gap: 12mm;
+    }
+
+    .slide {
+      position: relative;
+      width: var(--page-width);
+      min-height: var(--page-height);
+      background: var(--page-bg);
+      overflow: hidden;
+      page-break-after: always;
+    }
+
+    .topbar {
+      height: 13mm;
+      background: var(--brand-lime);
+      display: flex;
+      align-items: center;
+      padding: 0 10mm;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+
+    .logo {
+      font-size: 5.3mm;
+      font-weight: 700;
+      letter-spacing: .01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 2.2mm;
+      color: #1a1a1a;
+      font-style: italic;
+    }
+
+    .logo-mark {
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 67mm 1fr;
+      min-height: calc(var(--page-height) - 13mm);
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-black) 100%);
+      color: var(--white);
+      padding: 10mm 8mm 8mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo {
+      width: 33mm;
+      height: 42mm;
+      border-radius: 2mm;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,0)),
+        linear-gradient(180deg, #5f6a72 0%, #1b2328 100%);
+      border: 1px solid rgba(255,255,255,.10);
+      margin-bottom: 8mm;
+      position: relative;
+    }
+
+    .photo::after {
+      content: "Foto";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.72);
+      font-size: 4mm;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .name {
+      font-size: 7.2mm;
+      color: var(--profile-yellow);
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.05;
+      text-align: center;
+      margin: 0 0 3mm;
+    }
+
+    .role {
+      font-size: 3.6mm;
+      text-align: center;
+      margin-bottom: 2mm;
+    }
+
+    .meta {
+      font-size: 3.15mm;
+      line-height: 1.35;
+      text-align: center;
+      color: rgba(255,255,255,.88);
+      margin-bottom: 9mm;
+    }
+
+    .side-block {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 4mm;
+    }
+
+    .side-title {
+      font-size: 4.1mm;
+      font-weight: 700;
+      color: var(--brand-lime);
+      margin: 0 0 2.5mm;
+      text-align: center;
+    }
+
+    .side-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 3.05mm;
+      line-height: 1.4;
+      text-align: center;
+      color: rgba(255,255,255,.92);
+    }
+
+    .content {
+      padding: 9mm 10mm 9mm 8mm;
+    }
+
+    .section-label {
+      margin: 0 0 6mm;
+      font-size: 3.7mm;
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10mm;
+    }
+
+    .profile-col h2,
+    .profile-card h2,
+    .project-card h2 {
+      margin: 0 0 3mm;
+      font-size: 4.5mm;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #202020;
+    }
+
+    .intro,
+    .placeholder-lines,
+    .project-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .intro li,
+    .placeholder-lines li,
+    .project-list li {
+      position: relative;
+      padding-left: 4.2mm;
+      margin: 0 0 2.4mm;
+      font-size: 3.15mm;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    .intro li::before,
+    .placeholder-lines li::before,
+    .project-list li::before {
+      content: "";
+      width: 1.7mm;
+      height: 1.7mm;
+      border-radius: 50%;
+      background: var(--accent-lime);
+      position: absolute;
+      left: 0;
+      top: 1.3mm;
+    }
+
+    .profile-card,
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      padding: 5.5mm 6mm 5mm;
+    }
+
+    .project-stack {
+      display: grid;
+      gap: 6mm;
+    }
+
+    .project-card {
+      min-height: 71mm;
+    }
+
+    .project-meta {
+      font-size: 3.2mm;
+      color: #383838;
+      font-weight: 700;
+      margin: 0 0 2.4mm;
+    }
+
+    .project-subline {
+      font-size: 3mm;
+      color: #5c5c5c;
+      font-style: italic;
+      margin: 0 0 3.8mm;
+    }
+
+    .rule {
+      width: 100%;
+      height: 1px;
+      background: rgba(0,0,0,.08);
+      margin: 3.5mm 0 3.8mm;
+    }
+
+    .line-filler span {
+      display: block;
+      height: 2.5mm;
+      width: 100%;
+      margin-bottom: 1.8mm;
+      background: linear-gradient(90deg, rgba(0,0,0,.13), rgba(0,0,0,.07));
+      border-radius: 999px;
+    }
+
+    .line-filler span:nth-child(4n) { width: 86%; }
+    .line-filler span:nth-child(3n) { width: 92%; }
+    .line-filler span:last-child { width: 74%; }
+
+    .slide-note {
+      position: absolute;
+      right: 8mm;
+      bottom: 5mm;
+      font-size: 2.7mm;
+      color: #737373;
+      letter-spacing: .03em;
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      html, body { background: #fff; }
+      body { padding: 0; gap: 0; }
+      .slide {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1 -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="logo"><span class="logo-mark">COMI&gt;</span> Beraterprofil</div>
+    </div>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="photo" aria-label="Foto Platzhalter"></div>
+        <h1 class="name">Vorname Nachname</h1>
+        <div class="role">Senior Consultant</div>
+        <div class="meta">
+          Master of Science - Medieninformatik<br>
+          10 Jahre Berufserfahrung<br>
+          Deutsch | Englisch
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-title">Top Skills</h3>
+          <ul class="side-list">
+            <li>Skill 1</li>
+            <li>Skill 2</li>
+            <li>Skill 3</li>
+          </ul>
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-title">Branchenkompetenz</h3>
+          <ul class="side-list">
+            <li>Branche 1</li>
+            <li>Branche 2</li>
+            <li>Branche 3</li>
+            <li>Branche 4</li>
+            <li>Branche 5</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="content">
+        <p class="section-label">Project Experience</p>
+        <div class="grid-2">
+          <section class="profile-col">
+            <h2>Project Experience</h2>
+            <ul class="intro">
+              <li>Projektprofil / Kurzbeschreibung als Platzhalter</li>
+              <li>2-3 Zeilen Beschreibung mit ähnlicher Textdichte</li>
+              <li>Weitere Stationen oder Schwerpunkte als kurze Liste</li>
+              <li>Optional eine letzte Zeile mit Zeitraum oder Kontext</li>
+            </ul>
+          </section>
+
+          <section class="profile-col">
+            <div class="profile-card" style="margin-bottom:8mm; min-height:78mm;">
+              <h2>IT Expertise</h2>
+              <ul class="placeholder-lines">
+                <li>Schwerpunkt 1</li>
+                <li>Schwerpunkt 2</li>
+                <li>Schwerpunkt 3</li>
+                <li>Schwerpunkt 4</li>
+                <li>Schwerpunkt 5</li>
+                <li>Schwerpunkt 6</li>
+              </ul>
+            </div>
+
+            <div class="profile-card" style="min-height:63mm;">
+              <h2>Consulting Expertise</h2>
+              <ul class="placeholder-lines">
+                <li>Beratungskompetenz 1</li>
+                <li>Beratungskompetenz 2</li>
+                <li>Beratungskompetenz 3</li>
+                <li>Beratungskompetenz 4</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="slide-note">Slide 1</div>
+  </section>
+
+  <!-- Slides 2-7 -->
+  <section class="slide">
+    <div class="topbar"><div class="logo"><span class="logo-mark">COMI&gt;</span> Project Experience</div></div>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="photo"></div>
+        <h1 class="name">Vorname Nachname</h1>
+        <div class="role">Senior Consultant</div>
+        <div class="meta">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>
+        <div class="side-block"><h3 class="side-title">Top Skills</h3><ul class="side-list"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>
+        <div class="side-block"><h3 class="side-title">Branchenkompetenz</h3><ul class="side-list"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>
+      </aside>
+      <main class="content">
+        <div class="project-stack">
+          <article class="project-card">
+            <h2>Projekt-Titel | Branche | Zeitraum</h2>
+            <p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p>
+            <div class="rule"></div>
+            <ul class="project-list">
+              <li>Platzhalter für 5-8 Stichpunkte</li>
+              <li>Inhalt eher kompakt, ähnlich zum Folienschnitt</li>
+              <li>Technische oder fachliche Aufgaben</li>
+              <li>Verantwortungen, Methoden oder Ergebnisse</li>
+              <li>Weitere Zeile für dichte Listenstruktur</li>
+              <li>Abschlusszeile oder besonderes Ergebnis</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <h2>Projekt-Titel | Branche | Zeitraum</h2>
+            <p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p>
+            <div class="rule"></div>
+            <ul class="project-list">
+              <li>Platzhalter für 5-8 Stichpunkte</li>
+              <li>Inhalt eher kompakt, ähnlich zum Folienschnitt</li>
+              <li>Technische oder fachliche Aufgaben</li>
+              <li>Verantwortungen, Methoden oder Ergebnisse</li>
+              <li>Weitere Zeile für dichte Listenstruktur</li>
+              <li>Abschlusszeile oder besonderes Ergebnis</li>
+            </ul>
+          </article>
+        </div>
+      </main>
+    </div>
+    <div class="slide-note">Slide 2</div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="logo"><span class="logo-mark">COMI&gt;</span> Project Experience</div></div>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="photo"></div>
+        <h1 class="name">Vorname Nachname</h1>
+        <div class="role">Senior Consultant</div>
+        <div class="meta">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>
+        <div class="side-block"><h3 class="side-title">Top Skills</h3><ul class="side-list"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>
+        <div class="side-block"><h3 class="side-title">Branchenkompetenz</h3><ul class="side-list"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>
+      </aside>
+      <main class="content">
+        <div class="project-stack">
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><div class="line-filler"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><div class="line-filler"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+        </div>
+      </main>
+    </div>
+    <div class="slide-note">Slide 3</div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="logo"><span class="logo-mark">COMI&gt;</span> Project Experience</div></div>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="photo"></div>
+        <h1 class="name">Vorname Nachname</h1>
+        <div class="role">Senior Consultant</div>
+        <div class="meta">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>
+        <div class="side-block"><h3 class="side-title">Top Skills</h3><ul class="side-list"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>
+        <div class="side-block"><h3 class="side-title">Branchenkompetenz</h3><ul class="side-list"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>
+      </aside>
+      <main class="content">
+        <div class="project-stack">
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><ul class="project-list"><li>Aufgabe / Verantwortung</li><li>Analyse / Konzeption</li><li>Umsetzung / Steuerung</li><li>Stakeholder / Workshops</li><li>Methoden / Systeme</li><li>Ergebnis / Mehrwert</li></ul></article>
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><ul class="project-list"><li>Aufgabe / Verantwortung</li><li>Analyse / Konzeption</li><li>Umsetzung / Steuerung</li><li>Stakeholder / Workshops</li><li>Methoden / Systeme</li><li>Ergebnis / Mehrwert</li></ul></article>
+        </div>
+      </main>
+    </div>
+    <div class="slide-note">Slide 4</div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="logo"><span class="logo-mark">COMI&gt;</span> Project Experience</div></div>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="photo"></div>
+        <h1 class="name">Vorname Nachname</h1>
+        <div class="role">Senior Consultant</div>
+        <div class="meta">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>
+        <div class="side-block"><h3 class="side-title">Top Skills</h3><ul class="side-list"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>
+        <div class="side-block"><h3 class="side-title">Branchenkompetenz</h3><ul class="side-list"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>
+      </aside>
+      <main class="content">
+        <div class="project-stack">
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><div class="line-filler"><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><div class="line-filler"><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+        </div>
+      </main>
+    </div>
+    <div class="slide-note">Slide 5</div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="logo"><span class="logo-mark">COMI&gt;</span> Project Experience</div></div>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="photo"></div>
+        <h1 class="name">Vorname Nachname</h1>
+        <div class="role">Senior Consultant</div>
+        <div class="meta">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>
+        <div class="side-block"><h3 class="side-title">Top Skills</h3><ul class="side-list"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>
+        <div class="side-block"><h3 class="side-title">Branchenkompetenz</h3><ul class="side-list"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>
+      </aside>
+      <main class="content">
+        <div class="project-stack">
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><ul class="project-list"><li>Stichpunkt 1</li><li>Stichpunkt 2</li><li>Stichpunkt 3</li><li>Stichpunkt 4</li><li>Stichpunkt 5</li><li>Stichpunkt 6</li></ul></article>
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><ul class="project-list"><li>Stichpunkt 1</li><li>Stichpunkt 2</li><li>Stichpunkt 3</li><li>Stichpunkt 4</li><li>Stichpunkt 5</li><li>Stichpunkt 6</li></ul></article>
+        </div>
+      </main>
+    </div>
+    <div class="slide-note">Slide 6</div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="logo"><span class="logo-mark">COMI&gt;</span> Project Experience</div></div>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="photo"></div>
+        <h1 class="name">Vorname Nachname</h1>
+        <div class="role">Senior Consultant</div>
+        <div class="meta">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>
+        <div class="side-block"><h3 class="side-title">Top Skills</h3><ul class="side-list"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>
+        <div class="side-block"><h3 class="side-title">Branchenkompetenz</h3><ul class="side-list"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>
+      </aside>
+      <main class="content">
+        <div class="project-stack">
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><div class="line-filler"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+          <article class="project-card"><h2>Projekt-Titel | Branche | Zeitraum</h2><p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p><div class="rule"></div><div class="line-filler"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+        </div>
+      </main>
+    </div>
+    <div class="slide-note">Slide 7</div>
+  </section>
+
+  <!-- Slide 8 -->
+  <section class="slide">
+    <div class="topbar"><div class="logo"><span class="logo-mark">COMI&gt;</span> Project Experience</div></div>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="photo"></div>
+        <h1 class="name">Vorname Nachname</h1>
+        <div class="role">Senior Consultant</div>
+        <div class="meta">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>
+        <div class="side-block"><h3 class="side-title">Top Skills</h3><ul class="side-list"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>
+        <div class="side-block"><h3 class="side-title">Branchenkompetenz</h3><ul class="side-list"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>
+      </aside>
+      <main class="content">
+        <article class="project-card" style="min-height: 104mm; max-width: 208mm;">
+          <h2>Projekt-Titel | Branche | Zeitraum</h2>
+          <p class="project-subline">Kurzer Untertitel / Kontext / Rolle</p>
+          <div class="rule"></div>
+          <ul class="project-list">
+            <li>Einzelne Projektbox wie auf der letzten PPTX-Seite</li>
+            <li>Hier können 7-10 Stichpunkte platziert werden</li>
+            <li>Struktur bewusst nah an der Vorlage gehalten</li>
+            <li>Mit ähnlicher Breite, Innenabstand und Textdichte</li>
+            <li>Geeignet als Gerüst für späteres manuelles Befüllen</li>
+            <li>Optional kann hier noch ein kleiner Footer oder Hinweis ergänzt werden</li>
+          </ul>
+        </article>
+      </main>
+    </div>
+    <div class="slide-note">Slide 8</div>
+  </section>
+
+</body>
+</html>

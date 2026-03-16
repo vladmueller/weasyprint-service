@@ -1,0 +1,102 @@
+{
+  "name": "Generate PDF - Beraterprofil - 1.0",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "name": "When clicking 'Execute workflow'"
+    },
+    {
+      "parameters": {
+        "html": "<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>HTML-Gerüst - COMI Profil</title>\n  <style>\n    :root {\n      --page-width: 297mm;\n      --page-height: 210mm;\n      --brand-lime: #d8ea00;\n      --accent-lime: #cbe000;\n      --sidebar-bg: #242c31;\n      --sidebar-black: #0b0c0d;\n      --page-bg: #ececec;\n      --card-bg: #e3e3e3;\n      --text: #111;\n      --muted: #4d4d4d;\n      --white: #fff;\n      --profile-green: #9ac400;\n      --profile-yellow: #e3cf00;\n      --line: rgba(0,0,0,.10);\n    }\n\n    * { box-sizing: border-box; }\n\n    html, body {\n      margin: 0;\n      padding: 0;\n      background: #cfcfcf;\n      color: var(--text);\n      font-family: Arial, Helvetica, sans-serif;\n    }\n\n    body {\n      padding: 12mm;\n      display: flex;\n      flex-direction: column;\n      gap: 12mm;\n    }\n\n    .slide {\n      position: relative;\n      width: var(--page-width);\n      min-height: var(--page-height);\n      background: var(--page-bg);\n      overflow: hidden;\n      page-break-after: always;\n    }\n\n    .topbar {\n      height: 13mm;\n      background: var(--brand-lime);\n      display: flex;\n      align-items: center;\n      padding: 0 10mm;\n      border-bottom: 1px solid rgba(0,0,0,.08);\n    }\n\n    .logo {\n      font-size: 5.3mm;\n      font-weight: 700;\n      letter-spacing: .01em;\n      display: inline-flex;\n      align-items: center;\n      gap: 2.2mm;\n      color: #1a1a1a;\n      font-style: italic;\n    }\n\n    .logo-mark {\n      font-style: normal;\n      font-weight: 700;\n      letter-spacing: .02em;\n    }\n\n    .page {\n      display: grid;\n      grid-template-columns: 67mm 1fr;\n      min-height: calc(var(--page-height) - 13mm);\n    }\n\n    .sidebar {\n      background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-black) 100%);\n      color: var(--white);\n      padding: 10mm 8mm 8mm;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n    }\n\n    .photo {\n      width: 33mm;\n      height: 42mm;\n      border-radius: 2mm;\n      background:\n        linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,0)),\n        linear-gradient(180deg, #5f6a72 0%, #1b2328 100%);\n      border: 1px solid rgba(255,255,255,.10);\n      margin-bottom: 8mm;\n      position: relative;\n    }\n\n    .photo::after {\n      content: \"Foto\";\n      position: absolute;\n      top: 0;\n      right: 0;\n      bottom: 0;\n      left: 0;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      color: rgba(255,255,255,.72);\n      font-size: 4mm;\n      letter-spacing: .04em;\n      text-transform: uppercase;\n    }\n\n    .name {\n      font-size: 7.2mm;\n      color: var(--profile-yellow);\n      font-style: italic;\n      font-weight: 700;\n      line-height: 1.05;\n      text-align: center;\n      margin: 0 0 3mm;\n    }\n\n    .role {\n      font-size: 3.6mm;\n      text-align: center;\n      margin-bottom: 2mm;\n    }\n\n    .meta {\n      font-size: 3.15mm;\n      line-height: 1.35;\n      text-align: center;\n      color: rgba(255,255,255,.88);\n      margin-bottom: 9mm;\n    }\n\n    .side-block {\n      width: 100%;\n      margin-top: auto;\n      padding-top: 4mm;\n    }\n\n    .side-title {\n      font-size: 4.1mm;\n      font-weight: 700;\n      color: var(--brand-lime);\n      margin: 0 0 2.5mm;\n      text-align: center;\n    }\n\n    .side-list {\n      margin: 0;\n      padding: 0;\n      list-style: none;\n      font-size: 3.05mm;\n      line-height: 1.4;\n      text-align: center;\n      color: rgba(255,255,255,.92);\n    }\n\n    .content {\n      padding: 9mm 10mm 9mm 8mm;\n    }\n\n    .section-label {\n      margin: 0 0 6mm;\n      font-size: 3.7mm;\n      font-weight: 700;\n      color: #1f1f1f;\n    }\n\n    .grid-2 {\n      display: grid;\n      grid-template-columns: 1fr 1fr;\n      gap: 10mm;\n    }\n\n    .profile-col h2,\n    .profile-card h2,\n    .project-card h2 {\n      margin: 0 0 3mm;\n      font-size: 4.5mm;\n      line-height: 1.2;\n      font-weight: 700;\n      color: #202020;\n    }\n\n    .intro,\n    .placeholder-lines,\n    .project-list {\n      margin: 0;\n      padding: 0;\n      list-style: none;\n    }\n\n    .intro li,\n    .placeholder-lines li,\n    .project-list li {\n      position: relative;\n      padding-left: 4.2mm;\n      margin: 0 0 2.4mm;\n      font-size: 3.15mm;\n      line-height: 1.42;\n      color: var(--muted);\n    }\n\n    .intro li::before,\n    .placeholder-lines li::before,\n    .project-list li::before {\n      content: \"\";\n      width: 1.7mm;\n      height: 1.7mm;\n      border-radius: 50%;\n      background: var(--accent-lime);\n      position: absolute;\n      left: 0;\n      top: 1.3mm;\n    }\n\n    .profile-card,\n    .project-card {\n      background: var(--card-bg);\n      border: 1px solid var(--line);\n      padding: 5.5mm 6mm 5mm;\n    }\n\n    .project-stack {\n      display: grid;\n      gap: 6mm;\n    }\n\n    .project-card {\n      min-height: 71mm;\n    }\n\n    .project-meta {\n      font-size: 3.2mm;\n      color: #383838;\n      font-weight: 700;\n      margin: 0 0 2.4mm;\n    }\n\n    .project-subline {\n      font-size: 3mm;\n      color: #5c5c5c;\n      font-style: italic;\n      margin: 0 0 3.8mm;\n    }\n\n    .rule {\n      width: 100%;\n      height: 1px;\n      background: rgba(0,0,0,.08);\n      margin: 3.5mm 0 3.8mm;\n    }\n\n    .slide-note {\n      position: absolute;\n      right: 8mm;\n      bottom: 5mm;\n      font-size: 2.7mm;\n      color: #737373;\n      letter-spacing: .03em;\n    }\n\n    @media print {\n      @page { size: A4 landscape; margin: 0; }\n      html, body { background: #fff; }\n      body { padding: 0; gap: 0; }\n      .slide {\n        margin: 0;\n      }\n    }\n  </style>\n</head>\n<body>\n\n  <!-- Slide 1: Profil-Übersicht -->\n  <section class=\"slide\">\n    <div class=\"topbar\">\n      <div class=\"logo\"><span class=\"logo-mark\">COMI&gt;</span> Beraterprofil</div>\n    </div>\n    <div class=\"page\">\n      <aside class=\"sidebar\">\n        <div class=\"photo\" aria-label=\"Foto Platzhalter\"></div>\n        <h1 class=\"name\">Vorname Nachname</h1>\n        <div class=\"role\">Senior Consultant</div>\n        <div class=\"meta\">\n          Master of Science - Medieninformatik<br>\n          10 Jahre Berufserfahrung<br>\n          Deutsch | Englisch\n        </div>\n\n        <div class=\"side-block\">\n          <h3 class=\"side-title\">Top Skills</h3>\n          <ul class=\"side-list\">\n            <li>Skill 1</li>\n            <li>Skill 2</li>\n            <li>Skill 3</li>\n          </ul>\n        </div>\n\n        <div class=\"side-block\">\n          <h3 class=\"side-title\">Branchenkompetenz</h3>\n          <ul class=\"side-list\">\n            <li>Branche 1</li>\n            <li>Branche 2</li>\n            <li>Branche 3</li>\n            <li>Branche 4</li>\n            <li>Branche 5</li>\n          </ul>\n        </div>\n      </aside>\n\n      <main class=\"content\">\n        <p class=\"section-label\">Project Experience</p>\n        <div class=\"grid-2\">\n          <section class=\"profile-col\">\n            <h2>Project Experience</h2>\n            <ul class=\"intro\">\n              <li>Projektprofil / Kurzbeschreibung als Platzhalter</li>\n              <li>2-3 Zeilen Beschreibung mit ähnlicher Textdichte</li>\n              <li>Weitere Stationen oder Schwerpunkte als kurze Liste</li>\n              <li>Optional eine letzte Zeile mit Zeitraum oder Kontext</li>\n            </ul>\n          </section>\n\n          <section class=\"profile-col\">\n            <div class=\"profile-card\" style=\"margin-bottom:8mm; min-height:78mm;\">\n              <h2>IT Expertise</h2>\n              <ul class=\"placeholder-lines\">\n                <li>Schwerpunkt 1</li>\n                <li>Schwerpunkt 2</li>\n                <li>Schwerpunkt 3</li>\n                <li>Schwerpunkt 4</li>\n                <li>Schwerpunkt 5</li>\n                <li>Schwerpunkt 6</li>\n              </ul>\n            </div>\n\n            <div class=\"profile-card\" style=\"min-height:63mm;\">\n              <h2>Consulting Expertise</h2>\n              <ul class=\"placeholder-lines\">\n                <li>Beratungskompetenz 1</li>\n                <li>Beratungskompetenz 2</li>\n                <li>Beratungskompetenz 3</li>\n                <li>Beratungskompetenz 4</li>\n              </ul>\n            </div>\n          </section>\n        </div>\n      </main>\n    </div>\n    <div class=\"slide-note\">Slide 1</div>\n  </section>\n\n  <!-- Slide 2: Zwei Projektkarten -->\n  <section class=\"slide\">\n    <div class=\"topbar\"><div class=\"logo\"><span class=\"logo-mark\">COMI&gt;</span> Project Experience</div></div>\n    <div class=\"page\">\n      <aside class=\"sidebar\">\n        <div class=\"photo\"></div>\n        <h1 class=\"name\">Vorname Nachname</h1>\n        <div class=\"role\">Senior Consultant</div>\n        <div class=\"meta\">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>\n        <div class=\"side-block\"><h3 class=\"side-title\">Top Skills</h3><ul class=\"side-list\"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>\n        <div class=\"side-block\"><h3 class=\"side-title\">Branchenkompetenz</h3><ul class=\"side-list\"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>\n      </aside>\n      <main class=\"content\">\n        <div class=\"project-stack\">\n          <article class=\"project-card\">\n            <h2>Projekt-Titel | Branche | Zeitraum</h2>\n            <p class=\"project-subline\">Kurzer Untertitel / Kontext / Rolle</p>\n            <div class=\"rule\"></div>\n            <ul class=\"project-list\">\n              <li>Platzhalter für 5-8 Stichpunkte</li>\n              <li>Inhalt eher kompakt, ähnlich zum Folienschnitt</li>\n              <li>Technische oder fachliche Aufgaben</li>\n              <li>Verantwortungen, Methoden oder Ergebnisse</li>\n              <li>Weitere Zeile für dichte Listenstruktur</li>\n              <li>Abschlusszeile oder besonderes Ergebnis</li>\n            </ul>\n          </article>\n          <article class=\"project-card\">\n            <h2>Projekt-Titel | Branche | Zeitraum</h2>\n            <p class=\"project-subline\">Kurzer Untertitel / Kontext / Rolle</p>\n            <div class=\"rule\"></div>\n            <ul class=\"project-list\">\n              <li>Platzhalter für 5-8 Stichpunkte</li>\n              <li>Inhalt eher kompakt, ähnlich zum Folienschnitt</li>\n              <li>Technische oder fachliche Aufgaben</li>\n              <li>Verantwortungen, Methoden oder Ergebnisse</li>\n              <li>Weitere Zeile für dichte Listenstruktur</li>\n              <li>Abschlusszeile oder besonderes Ergebnis</li>\n            </ul>\n          </article>\n        </div>\n      </main>\n    </div>\n    <div class=\"slide-note\">Slide 2</div>\n  </section>\n\n  <!-- Slide 3: Einzelprojekt -->\n  <section class=\"slide\">\n    <div class=\"topbar\"><div class=\"logo\"><span class=\"logo-mark\">COMI&gt;</span> Project Experience</div></div>\n    <div class=\"page\">\n      <aside class=\"sidebar\">\n        <div class=\"photo\"></div>\n        <h1 class=\"name\">Vorname Nachname</h1>\n        <div class=\"role\">Senior Consultant</div>\n        <div class=\"meta\">Master of Science - Medieninformatik<br>10 Jahre Berufserfahrung<br>Deutsch | Englisch</div>\n        <div class=\"side-block\"><h3 class=\"side-title\">Top Skills</h3><ul class=\"side-list\"><li>Skill 1</li><li>Skill 2</li><li>Skill 3</li></ul></div>\n        <div class=\"side-block\"><h3 class=\"side-title\">Branchenkompetenz</h3><ul class=\"side-list\"><li>Branche 1</li><li>Branche 2</li><li>Branche 3</li><li>Branche 4</li><li>Branche 5</li></ul></div>\n      </aside>\n      <main class=\"content\">\n        <article class=\"project-card\" style=\"min-height: 104mm; max-width: 208mm;\">\n          <h2>Projekt-Titel | Branche | Zeitraum</h2>\n          <p class=\"project-subline\">Kurzer Untertitel / Kontext / Rolle</p>\n          <div class=\"rule\"></div>\n          <ul class=\"project-list\">\n            <li>Einzelne Projektbox wie auf der letzten PPTX-Seite</li>\n            <li>Hier können 7-10 Stichpunkte platziert werden</li>\n            <li>Struktur bewusst nah an der Vorlage gehalten</li>\n            <li>Mit ähnlicher Breite, Innenabstand und Textdichte</li>\n            <li>Geeignet als Gerüst für späteres manuelles Befüllen</li>\n            <li>Optional kann hier noch ein kleiner Footer oder Hinweis ergänzt werden</li>\n          </ul>\n        </article>\n      </main>\n    </div>\n    <div class=\"slide-note\">Slide 3</div>\n  </section>\n\n</body>\n</html>"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "d1e2f3a4-b5c6-4d7e-8f9a-0b1c2d3e4f5a",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://weasyprint:8080/render",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "html",
+              "value": "={{ $json.html }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        496,
+        0
+      ],
+      "id": "e2f3a4b5-c6d7-4e8f-9a0b-1c2d3e4f5a6b",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "cd3f236a40edcd1250a973bbff170b2c4f6e14d21acf6cd7bbd71856f7a2682f"
+  },
+  "id": "beraterprofil001",
+  "tags": []
+}
